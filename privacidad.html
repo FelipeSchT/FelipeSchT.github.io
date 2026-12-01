@@ -21,7 +21,7 @@
 <body>
 <main>
   <h1>Lucerna</h1>
-  <p class="muted">Última actualización / Last updated: 2 de noviembre de 2026 / November 2, 2026</p>
+  <p class="muted">Última actualización / Last updated: 1 de diciembre de 2026 / December 1, 2026</p>
   <nav><a href="#es">Español</a><a href="#en">English</a></nav>
 
   <section id="es">
@@ -45,7 +45,8 @@
 
     <h3>Cuenta opcional y copia en la nube</h3>
     <p>En <em>Ajustes</em> puedes, si quieres, iniciar sesión con tu cuenta de Google para guardar tu progreso y recuperarlo en otro teléfono. Para eso usamos <strong>Firebase Authentication</strong> y <strong>Cloud Firestore</strong> de Google. Al iniciar sesión, Firebase recibe de Google tu correo, tu nombre y un identificador de usuario, y en Firestore guardamos solo tu progreso del juego (el mismo código del respaldo manual) junto a ese identificador. Lo usamos únicamente para devolverte tu progreso: no lo usamos para anuncios ni lo compartimos con nadie.</p>
-    <p>Si no inicias sesión, nada de esto ocurre. Si cierras sesión, tu copia queda guardada hasta que la borres.</p>
+    <p>En Android, si tienes <strong>Google Play Juegos</strong> con la sesión iniciada en tu teléfono, el juego usa esa cuenta para entrar solo a la copia en la nube, sin pedirte nada. En ese caso Firebase recibe de Google Play Juegos tu identificador de jugador y tu nombre de jugador, y se guarda tu progreso igual que arriba. Si cierras sesión en <em>Ajustes</em>, el juego deja de entrar solo.</p>
+    <p>Si no hay ninguna sesión (ni de Google ni de Play Juegos), nada de esto ocurre. Si cierras sesión, tu copia queda guardada hasta que la borres.</p>
 
     <h3 id="borrar-cuenta">Cómo borrar tu cuenta y tus datos</h3>
     <ul>
@@ -93,7 +94,8 @@
 
     <h3>Optional account and cloud backup</h3>
     <p>In <em>Settings</em> you can, if you want, sign in with your Google account to back up your progress and restore it on another phone. For this we use Google's <strong>Firebase Authentication</strong> and <strong>Cloud Firestore</strong>. When you sign in, Firebase receives your email, name and a user identifier from Google, and in Firestore we store only your game progress (the same code as the manual backup) together with that identifier. We use it only to give your progress back to you: we don't use it for ads or share it with anyone.</p>
-    <p>If you don't sign in, none of this happens. If you sign out, your backup stays stored until you delete it.</p>
+    <p>On Android, if you are signed in to <strong>Google Play Games</strong> on your phone, the game uses that account to sign in to cloud backup automatically, without asking. In that case Firebase receives your player ID and player name from Google Play Games, and your progress is stored as described above. If you sign out in <em>Settings</em>, the game stops signing in automatically.</p>
+    <p>If there is no session at all (neither Google nor Play Games), none of this happens. If you sign out, your backup stays stored until you delete it.</p>
 
     <h3 id="delete-account">How to delete your account and data</h3>
     <ul>
