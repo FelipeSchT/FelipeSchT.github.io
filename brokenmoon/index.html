@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broken Moon</title>
+<meta name="description" content="Defiende el Faro con brujas y torres mágicas antes de que caiga la luna rota.">
+<meta property="og:title" content="Broken Moon">
+<meta property="og:description" content="Defiende el Faro con brujas y torres mágicas antes de que caiga la luna rota.">
+<meta property="og:image" content="https://felipescht.github.io/brokenmoon/img/compartir.jpg">
+<meta name="theme-color" content="#0f0616">
+<link rel="alternate" hreflang="es" href="https://felipescht.github.io/brokenmoon/">
+<link rel="alternate" hreflang="en" href="https://felipescht.github.io/brokenmoon/en.html">
+<link rel="alternate" hreflang="pt-BR" href="https://felipescht.github.io/brokenmoon/pt.html">
+<link rel="icon" href="img/icono.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Baloo+2:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#170a1f;--deep:#0f0616;--ink:#f8f0f4;--soft:#cdbccb;--gold:#ffc94d;--red:#c9253a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,p,ul,figure{margin:0;padding:0}
+h2{font:400 clamp(1.8rem,4vw,2.7rem)/1.08 "Lilita One","Trebuchet MS",sans-serif;text-wrap:balance}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible,.fila:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.gut{padding-inline:max(5vw,18px)}
+.top{position:relative;min-height:min(92vh,820px);display:grid;align-content:end;overflow:hidden;background:var(--deep)}
+.top>picture,.top>.fondo{position:absolute;inset:0 0 0 auto;width:min(100%,max(700px,50vw));height:100%;object-fit:cover;object-position:50% 22%;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.top nav{position:absolute;top:14px;left:0;right:0;z-index:2;display:flex;gap:4px}
+.top nav a{color:var(--ink);text-decoration:none;padding:9px 12px;min-height:44px;border-radius:10px;background:#0f0616a6}
+.top nav a[aria-current]{color:var(--gold);font-weight:600}
+.txt{position:relative;z-index:1;max-width:calc(560px + 10vw);padding-block:90px clamp(36px,8vh,88px);display:grid;gap:18px}
+.txt h1 img{width:min(100%,430px)}
+.lead{font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.4;max-width:30ch;text-wrap:pretty}
+.soon{justify-self:start;background:var(--gold);color:#2b1204;font:400 1.15rem/1.2 "Lilita One","Trebuchet MS",sans-serif;padding:13px 20px;border-radius:14px}
+.free{color:var(--soft);font-size:.95rem}
+.sec{padding-block:clamp(44px,7vw,88px);display:grid;gap:clamp(22px,3vw,38px)}
+.sec>div:first-child{display:grid;gap:10px}
+.sec>div>p{color:var(--soft);max-width:58ch}
+.brujas{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px 12px;max-width:1720px}
+.brujas li{text-align:center;line-height:1.25}
+.brujas img{height:clamp(96px,11vw,150px);width:100%;object-fit:contain;object-position:50% 100%;margin-bottom:8px}
+.brujas b{display:block;font:400 1.15rem/1.2 "Lilita One","Trebuchet MS",sans-serif}
+.brujas span{color:var(--c);font-size:.95rem}
+.lunas{background:linear-gradient(#5b1024,#2a0a22)}
+.lunas>div>p{color:#f0cfd6}
+.fila{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;max-width:1720px}
+.fila img{border-radius:16px;width:100%}
+.fila figcaption{padding-top:10px;line-height:1.35;text-wrap:balance}
+footer{background:var(--deep);padding-block:30px 40px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;color:var(--soft)}
+footer a{padding-block:9px}
+footer p{margin-right:auto}
+@media(max-width:900px){.fila{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);padding-bottom:12px}
+ .fila figure{flex:0 0 min(62vw,250px);scroll-snap-align:center}}
+@media(max-width:700px){.brujas{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .brujas li:nth-last-child(2):nth-child(3n+1){grid-column:auto}
+ .top{min-height:min(94vh,780px)}
+ .top>.fondo{width:100%;height:74%;inset:0 0 auto;object-position:50% 18%;-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
+ .txt{padding-block:250px 34px;gap:14px}.txt h1 img{width:min(78vw,320px)}}
+</style>
+</head>
+<body>
+<header class="top gut">
+  <img class="fondo" src="img/faro.webp" alt="El Faro de las Brujas bajo una luna roja rota, de la que asoma una garra gigante">
+  <nav class="gut"><a href="./" hreflang="es" aria-current="page">Español</a><a href="en.html" hreflang="en">English</a><a href="pt.html" hreflang="pt-BR">Português</a></nav>
+  <div class="txt">
+    <h1><img src="img/logo.webp" alt="Broken Moon"></h1>
+    <p class="lead">La luna se rompió y sus pedazos traen monstruos. Tú defiendes el Faro de las Brujas.</p>
+    <p class="soon">Próximamente en Google Play</p>
+    <p class="free">Gratis, con anuncios y compras dentro de la app.</p>
+  </div>
+</header>
+<main>
+<section class="sec gut">
+  <div><h2>14 brujas, cada una con su elemento</h2><p>Únelas a tus torres para darles sus poderes. Cada nivel cambia según cómo las combines.</p></div>
+  <ul class="brujas">
+    <li style="--c:#ffd966"><img src="img/bruja_arquera.webp" alt="" loading="lazy"><b>Lumina</b><span>Luz</span></li>
+    <li style="--c:#ff8a4d"><img src="img/bruja_piromante.webp" alt="" loading="lazy"><b>Ignis</b><span>Fuego</span></li>
+    <li style="--c:#73ccff"><img src="img/bruja_escarcha.webp" alt="" loading="lazy"><b>Escarcha</b><span>Hielo</span></li>
+    <li style="--c:#c79bff"><img src="img/bruja_tormenta.webp" alt="" loading="lazy"><b>Tormenta</b><span>Rayo</span></li>
+    <li style="--c:#b48aff"><img src="img/bruja_graviton.webp" alt="" loading="lazy"><b>Nyx</b><span>Vacío</span></li>
+    <li style="--c:#f2b833"><img src="img/bruja_usurero.webp" alt="" loading="lazy"><b>Fortuna</b><span>Oro</span></li>
+    <li style="--c:#86d65f"><img src="img/bruja_raiz.webp" alt="" loading="lazy"><b>Raíz</b><span>Naturaleza</span></li>
+    <li style="--c:#4fcbe8"><img src="img/bruja_marea.webp" alt="" loading="lazy"><b>Marea</b><span>Agua</span></li>
+    <li style="--c:#d1c7ff"><img src="img/bruja_selene.webp" alt="" loading="lazy"><b>Selene</b><span>Luna</span></li>
+    <li style="--c:#ee6d9b"><img src="img/bruja_umbra.webp" alt="" loading="lazy"><b>Umbra</b><span>Sombra</span></li>
+    <li style="--c:#ff9e6b"><img src="img/bruja_aurora.webp" alt="" loading="lazy"><b>Aurora</b><span>Alba</span></li>
+    <li style="--c:#59e0d1"><img src="img/bruja_micelia.webp" alt="" loading="lazy"><b>Micelia</b><span>Plaga</span></li>
+    <li style="--c:#dba8ff"><img src="img/bruja_morfea.webp" alt="" loading="lazy"><b>Morfea</b><span>Sueño</span></li>
+    <li style="--c:#ffd685"><img src="img/bruja_cronia.webp" alt="" loading="lazy"><b>Cronia</b><span>Tiempo</span></li>
+  </ul>
+</section>
+<section class="sec gut lunas">
+  <div><h2>6 lunas, 60 niveles y sus jefes</h2><p>Es un juego exigente: para avanzar tendrás que mejorar y pensar bien a quién llevas.</p></div>
+  <div class="fila" tabindex="0">
+    <figure><img src="img/es_2_batalla.webp" width="540" height="960" alt="" loading="lazy"><figcaption>Combina brujas y torres para frenar cada oleada</figcaption></figure>
+    <figure><img src="img/es_3_super.webp" width="540" height="960" alt="" loading="lazy"><figcaption>Cada bruja tiene su súper ataque</figcaption></figure>
+    <figure><img src="img/es_4_cartas.webp" width="540" height="960" alt="" loading="lazy"><figcaption>Elige cartas al subir de nivel: cada partida se arma distinto</figcaption></figure>
+    <figure><img src="img/es_6_jefe.webp" width="540" height="960" alt="" loading="lazy"><figcaption>Los jefes ponen a prueba tu defensa</figcaption></figure>
+    <figure><img src="img/es_7_mapa.webp" width="540" height="960" alt="" loading="lazy"><figcaption>Recorre las seis lunas</figcaption></figure>
+  </div>
+</section>
+</main>
+<footer class="gut">
+  <p>Un juego de Felipe Schnettler Turner</p>
+  <a href="privacidad.html">Política de privacidad</a>
+  <a href="privacidad.html#borrar-cuenta">Borrar tus datos</a>
+  <a href="mailto:felipeschnettlert@gmail.com">Contacto: felipeschnettlert@gmail.com</a>
+</footer>
+</body>
+</html>
